@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "name": "Anas",
+      "dept": "BSIT",
+      "salary": "67666",
+      "exp": "6",
+      "id": "9deOiSBHj58"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

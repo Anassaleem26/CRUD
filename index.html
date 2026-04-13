@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crud</title>
+</head>
+
+<body>
+
+
+  <div id="form-parent">
+    <form id="form">
+      <h2>Employee Record Sheet</h2>
+      <input type="hidden" id="userId">
+      <input id="name-inp" type="text" placeholder="Name" required>
+      <input id="dept-inp" type="text" placeholder="Department" required>
+      <input id="salary-inp" type="number" placeholder="Salary" required>
+      <input id="exp-inp" type="number" placeholder="Experience" required>
+      <button id="form-btn" type="submit">Submit</button>
+    </form>
+  </div>
+
+
+
+
+
+  
+  <div class="table-parent">
+
+    <div id="search-box">
+
+      <input type="text" id="search-inp" placeholder="Search by name...">
+
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr id="table-row">
+          <th>Name</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Experience</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="table-data"></tbody>
+    </table>
+  </div>
+
+
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
