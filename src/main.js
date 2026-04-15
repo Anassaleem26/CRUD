@@ -1,44 +1,47 @@
 import './style.css'
 
-const url = "http://localhost:3001/users";
-const form = document.getElementById('form');
-const tableData = document.getElementById('table-data');
-const searchInp = document.getElementById('search-inp');
+const url = "http://localhost:5000/users";
+const form = document.getElementById('form')
+const table = document.getElementById("table-data")
+const search = document.getElementById("search-box")
 
-async function getUsers() {
-    const res = await fetch(url);
-    const data = await res.json();
-    randerData(data);
+
+async function getData() {
+    const res = await fetch(url)
+    const data = await res.json()
+    randerTable(data);
 }
 
-function randerData(data) {
-    tableData.innerHTML = "";
+function randerTable(data) {
+    table.innerHTML = "";
     data.forEach(user => {
-        tableData.innerHTML += `
+
+        table.innerHTML += `
             <tr>
                 <td>${user.name}</td>
                 <td>${user.dept}</td>
                 <td>${user.salary}</td>
                 <td>${user.exp}</td>
                 <td>
-                    <button class="edit-btn" onclick="editUser('${user.id}')">Edit</button>
-                    <button class="delete-btn" onclick="deleteUser('${user.id}')">Delete</button>
+                    <button class = "edit-btn" onclick="editUser('${user.id}')" >Edit</button>
+                    <button class = "delete-btn" onclick="deleteUser('${user.id}')" >Delete</button>
                 </td>
+
             </tr>
         `;
     });
 }
 
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+form.addEventListener("submit", async (e) => {
+    e.preventDefault()
 
-    const id = document.getElementById('userId').value;``
+    const id = document.getElementById("userId").value;``
     const userObj = {
-        name: document.getElementById('name-inp').value,
-        dept: document.getElementById('dept-inp').value,
-        salary: document.getElementById('salary-inp').value,
-        exp: document.getElementById('exp-inp').value
-    };
+        name: document.getElementById("name-inp").value,
+        dept: document.getElementById("dept-inp").value,
+        salary: document.getElementById("salary-inp").value,
+        exp: document.getElementById("exp-inp").value
+    }
 
     if (id) {
         await fetch(`${url}/${id}`, {
@@ -54,44 +57,47 @@ form.addEventListener('submit', async (e) => {
         });
     }
 
+
     form.reset();
-    document.getElementById('userId').value = "";
-    document.getElementById('form-btn').innerText = "Submit";
-    getUsers();
-});
+    document.getElementById("userId").value = "";
+    document.getElementById("form-btn").innerText = "Submit";
+
+    getData()
+})
 
 async function deleteUser(id) {
     await fetch(`${url}/${id}`, { method: 'DELETE' });
-    getUsers();
-
+    getData();
 }
 
 async function editUser(id) {
-    const res = await fetch(`${url}/${id}`);
-    const user = await res.json();
+    const user = await fetch(`${url}/${id}`)
+    const res = await user.json()
 
-    document.getElementById('userId').value = user.id;
-    document.getElementById('name-inp').value = user.name;
-    document.getElementById('dept-inp').value = user.dept;
-    document.getElementById('salary-inp').value = user.salary;
-    document.getElementById('exp-inp').value = user.exp;
+    document.getElementById("userId").value = res.id
+    document.getElementById("name-inp").value = res.name
+    document.getElementById("dept-inp").value = res.dept
+    document.getElementById("salary-inp").value = res.salary
+    document.getElementById("exp-inp").value = res.exp
 
-    document.getElementById('form-btn').innerText = "Update Record";
+
+    document.getElementById("form-btn").innerText = "Update Record"
     window.scrollTo(0, 0);
+
 }
 
-searchInp.addEventListener('input', async (e) => {
+search.addEventListener("input", async (e) => {
     const term = e.target.value.toLowerCase();
-    const res = await fetch(url);
-    const data = await res.json();
+    const data = await fetch(url)
+    const res = await data.json()
 
-    const filtered = data.filter(user =>
+    const filterData = res.filter(user =>
         user.name.toLowerCase().includes(term)
-    );
-    randerData(filtered);
-});
+    )
+    randerTable(filterData)
+})
 
 window.editUser = editUser;
 window.deleteUser = deleteUser;
 
-getUsers();
+getData()
